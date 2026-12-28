@@ -45,10 +45,6 @@ if (!$film) {
       <p class="meta"><?= e(implode(' · ', array_filter([$film['year'], $film['genre'], $film['school'], $film['campus']]))) ?></p>
       <?php if ($film['description']): ?><p><?= nl2br(e($film['description'])) ?></p><?php endif ?>
       <?php if ($film['author']): ?><h2>Meeskond</h2><p><?= nl2br(e($film['author'])) ?></p><?php endif ?>
-      <p class="links">
-        <?php if ($player): ?><a href="<?= e($film['video_path']) ?>">Ava Vimeos</a><?php endif ?>
-        <a href="./?year=<?= e($film['year']) ?>">Kõik <?= e($film['year']) ?>. aasta filmid</a>
-      </p>
     <?php endif ?>
   </main>
 </body>

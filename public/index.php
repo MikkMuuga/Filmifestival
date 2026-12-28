@@ -100,14 +100,19 @@ $filters = [
         <div class="filters">
           <?php foreach ($filters as $name => [$label, $selected, $options]): ?>
             <?php if (!$options) continue; ?>
-            <span class="select">
-              <select name="<?= e($name) ?>" aria-label="<?= e($label) ?>">
-                <option value=""><?= e($label) ?></option>
-                <?php foreach ($options as $option): ?>
-                  <option value="<?= e($option) ?>" <?= (string) $option === $selected ? 'selected' : '' ?>><?= e($name === 'genre' ? genre_title((string) $option) : $option) ?></option>
-                <?php endforeach ?>
-              </select>
-            </span>
+            <label class="filter">
+              <?php if ($name !== 'year' && $name !== 'genre'): ?>
+                <span class="filter-title"><?= e($label) ?></span>
+              <?php endif ?>
+              <span class="select">
+                <select name="<?= e($name) ?>" aria-label="<?= e($label) ?>">
+                  <option value=""><?= e($name === 'year' || $name === 'genre' ? $label : 'Kõik') ?></option>
+                  <?php foreach ($options as $option): ?>
+                    <option value="<?= e($option) ?>" <?= (string) $option === $selected ? 'selected' : '' ?>><?= e($name === 'genre' ? genre_title((string) $option) : $option) ?></option>
+                  <?php endforeach ?>
+                </select>
+              </span>
+            </label>
           <?php endforeach ?>
           <button>Otsi</button>
         </div>
@@ -136,31 +141,26 @@ $filters = [
     <?php elseif ($searching): ?>
 
       <div class="summary">
-        <strong><?= $films ? film_count(count($films)) : 'Ühtegi filmi ei leitud' ?></strong>
+        <strong><?= $films ? ($genre !== '' ? genre_count($genre, count($films)) : film_count(count($films))) : 'Ühtegi filmi ei leitud' ?></strong>
         <a href="./">Tühjenda filtrid</a>
       </div>
 
       <?php foreach ($groups as $groupYear => $groupFilms): ?>
         <section class="group">
-          <h2><?= e($groupYear) ?></h2>
-          <ul>
+          <?php if (count($groups) > 1): ?><h2><?= e($groupYear) ?></h2><?php endif ?>
+          <div class="films">
             <?php foreach ($groupFilms as $film): ?>
-              <li>
-                <a class="row" href="film.php?id=<?= (int) $film['id'] ?>">
-                  <?php if ($film['poster_path']): ?>
-                    <img src="uploads/<?= e($film['poster_path']) ?>" alt="" loading="lazy">
-                  <?php else: ?>
-                    <span class="thumb"></span>
-                  <?php endif ?>
-                  <span class="row-text">
-                    <strong><?= e($film['title']) ?></strong>
-                    <span><?= e(implode(' · ', array_filter([$film['school'], $film['campus']]))) ?></span>
-                  </span>
-                  <?php if ($film['genre']): ?><span class="tag"><?= e(genre_tag($film['genre'])) ?></span><?php endif ?>
-                </a>
-              </li>
+              <a class="film-card" href="film.php?id=<?= (int) $film['id'] ?>">
+                <?php if ($film['poster_path']): ?>
+                  <img src="uploads/<?= e($film['poster_path']) ?>" alt="" loading="lazy">
+                <?php endif ?>
+                <span class="film-text">
+                  <strong><?= e($film['title']) ?></strong>
+                  <span><?= e(implode(' · ', array_filter([$film['genre'], $film['year']]))) ?></span>
+                </span>
+              </a>
             <?php endforeach ?>
-          </ul>
+          </div>
         </section>
       <?php endforeach ?>
 
