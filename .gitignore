@@ -1,0 +1,5 @@
+.env
+
+public/uploads/films/*
+public/uploads/posters/*
+!.gitkeep
