@@ -188,6 +188,12 @@ $filters = [
 
     <?php endif ?>
   </main>
+  <footer class="submit-band">
+    <div class="wrap">
+      <strong>Tegid filmi?</strong>
+      <a class="button" href="submit.php">Esita film festivalile</a>
+    </div>
+  </footer>
   <script src="<?= asset('script.js') ?>"></script>
 </body>
 </html>

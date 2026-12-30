@@ -405,7 +405,27 @@ a { color: var(--color-brand-primary); }
 .status { padding: 3px 10px; background: var(--color-brand-trietary); font-size: .9rem; text-align: center; }
 .status-published { background: var(--color-brand-secondary); }
 
+.submit-band { padding: 28px 0; background: var(--color-brand-primary); color: #fff; }
+.submit-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.submit-band strong { font-size: 1.4rem; }
+.submit-band .button { background: var(--color-brand-trietary); color: var(--color-brand-primary); }
+.submit-band .button:hover { background: #fff; }
+
+.trap { position: absolute; left: -9999px; }
+.submitter { max-width: 680px; margin-bottom: 20px; padding: 12px 16px; background: var(--color-brand-accent); overflow-wrap: anywhere; }
+
+.review { display: grid; grid-template-columns: 1fr 340px; align-items: start; gap: 32px; }
+.review dl { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.review dl img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.review dt { margin-top: 14px; font-weight: 700; }
+.review dd { margin: 0; }
+.review aside { padding: 24px; background: var(--color-brand-accent); }
+.review aside h2 { margin: 14px 0 6px; color: var(--color-brand-primary); font-size: 1.4rem; line-height: 1.2; }
+.review aside button { width: 100%; margin-bottom: 14px; }
+.review .hint { margin-bottom: 0; font-size: .9rem; }
+
 @media (max-width: 900px) {
+  .review { grid-template-columns: 1fr; }
   .years { grid-template-columns: repeat(2, 1fr); }
 }
 

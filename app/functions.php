@@ -68,6 +68,7 @@ const STATUSES = [
     'under_evaluation' => 'Hindamisel',
     'published'        => 'Avaldatud',
 ];
+const FESTIVAL_YEAR = 2027;
 const CAMPUSES = ['Kesklinn', 'Lasnamäe', 'Mustamäe'];
 
 const GENRE_NAMES = [

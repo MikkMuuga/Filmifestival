@@ -97,6 +97,15 @@ require __DIR__ . '/../app/admin-header.php';
     <h1><?= e($title) ?></h1>
     <?php foreach ($errors as $error): ?><p class="message error"><?= e($error) ?></p><?php endforeach ?>
 
+    <?php if (!empty($film['contact_email'])): ?>
+      <div class="submitter">
+        <strong>Esitas vormi kaudu:</strong> <?= e($film['contact_name']) ?>,
+        <a href="mailto:<?= e($film['contact_email']) ?>"><?= e($film['contact_email']) ?></a><br>
+        <strong>Saadetud link:</strong>
+        <a href="<?= e($film['source_link']) ?>" target="_blank" rel="noopener noreferrer"><?= e($film['source_link']) ?></a>
+      </div>
+    <?php endif ?>
+
     <form class="form" method="post" enctype="multipart/form-data">
       <?= csrf_field() ?>
       <label>Pealkiri <input name="title" value="<?= e($film['title']) ?>" required maxlength="255"></label>
